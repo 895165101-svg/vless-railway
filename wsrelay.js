@@ -60,7 +60,9 @@ module.exports = function (socket) {
         // ver(1) | uuid(16) | addonsLen(1) | addons | cmd(1) | atyp(1) | addr | port(2)
         const b = data;
         if (b.length < 1) throw new Error('empty vless header');
-        const addonsLen = b[17] || 0;
+        const ver = b[0];
+        const uuidHex = b.slice(1,17).toString('hex');
+        const addonsLen = b[17];
         let p = 18 + addonsLen;
         const cmd = b[p]; p += 1;              // 0x00 tcp, 0x01 udp
         const atyp = b[p]; p += 1;
@@ -80,6 +82,8 @@ module.exports = function (socket) {
         upstream.on('error', () => { try { socket.destroy(); } catch(e){} });
         upstream.on('close', () => { try { socket.end(); } catch(e){} });
       } catch (e) {
+        if (process.env.DEBUG_VLESS) console.error('VLESS decode error:', e.message, 'ver='+ver+' uuid='+uuidHex+' addonsLen='+addonsLen+'
+        try { console.error('VLESS hdr fields: cmd=',b[18+addonsLen],' atyp=',b[19+addonsLen],' b18..24=',b.slice(18,25).toString('hex')); } catch(e){});
         socket.destroy();
       }
     } else if (upstream) {

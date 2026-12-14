@@ -1,0 +1,1 @@
+{"log":{"loglevel":"warning"},"inbounds":[{"tag":"vless-ws","port":10000,"protocol":"vless","settings":{"clients":[{"id":"f4a3b2c1-9d8e-4f7a-b6c5-d2e1f0a3b4c5","flow":""}],"decryption":"none"},"streamSettings":{"network":"ws","wsSettings":{"path":"/ws"}},"sniffing":{"enabled":true,"destOverride":["http","tls"]}}],"outbounds":[{"protocol":"freedom","tag":"direct"}]}
