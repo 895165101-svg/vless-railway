@@ -28,6 +28,14 @@ const server = http.createServer((req, res) => {
     res.writeHead(200, {'Content-Type':'text/plain'});
     return res.end('ok');
   }
+  if (u.pathname === '/ip') {
+    // simple outbound echo of exit ip via upstream fetch
+    const https = require('https');
+    https.get('https://api.ipify.org?format=json', (r) => {
+      let b=''; r.on('data',d=>b+=d); r.on('end',()=>{res.writeHead(200,{'Content-Type':'application/json'});res.end(b);});
+    }).on('error',()=>{res.writeHead(500);res.end('{}');});
+    return;
+  }
   if (u.pathname === '/sub') {
     res.writeHead(200, {'Content-Type':'text/plain'});
     return res.end(subscription());
